@@ -29,6 +29,7 @@ RUN mkdir -pv /workspace \
 USER ${USER_NAME}
 RUN curl -s https://ohmyposh.dev/install.sh | bash -s \
     && echo 'eval "$(oh-my-posh init bash --config https://raw.githubusercontent.com/mgrb/oh-my-posh/refs/heads/main/themes/star.omp.json)"' >> /home/${USER_NAME}/.bashrc \
+    && curl -fsSL https://claude.ai/install.sh | bash \
     && uv tool install commitizen
 
 # Set the working directory
